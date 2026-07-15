@@ -266,6 +266,66 @@
   .sec-lead{font-family:var(--serif);font-weight:300;font-size:clamp(17px,2vw,20px);color:var(--bone-dim);max-width:62ch;line-height:1.55;margin:-28px 0 46px}
   .honest{font-family:var(--serif);font-weight:300;font-size:clamp(20px,2.5vw,28px);line-height:1.48;letter-spacing:-.01em;max-width:30ch;color:var(--bone)}
   .honest .em{color:var(--ember);font-style:italic}
+
+  /* ---------- WAITLIST ---------- */
+  .waitlist-section{padding:80px 0}
+  .waitlist-lead{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(20px,2.4vw,26px);line-height:1.45;letter-spacing:-.01em;
+    max-width:34ch;color:var(--bone);margin-bottom:28px;
+  }
+  .waitlist-sub{
+    font-family:var(--serif);font-weight:300;font-size:17px;line-height:1.55;
+    color:var(--bone-dim);max-width:52ch;margin-bottom:34px;
+  }
+  form.waitlist{
+    display:flex;gap:12px;max-width:520px;flex-wrap:wrap;
+    border:1px solid var(--line-strong);border-radius:3px;
+    padding:8px;background:rgba(232,228,218,.02);
+    transition:border-color .3s;
+  }
+  form.waitlist:focus-within{border-color:var(--bone-faint)}
+  form.waitlist input[type="email"]{
+    flex:1 1 240px;
+    padding:14px 16px;
+    font-family:var(--mono);font-size:14px;letter-spacing:.02em;
+    background:transparent;color:var(--bone);
+    border:none;outline:none;
+    border-radius:2px;
+  }
+  form.waitlist input[type="email"]::placeholder{color:var(--bone-faint)}
+  form.waitlist button{
+    font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;
+    padding:14px 22px;border:none;border-radius:2px;
+    background:var(--ember);color:var(--iron);font-weight:500;
+    cursor:pointer;transition:all .22s;
+    white-space:nowrap;
+  }
+  form.waitlist button:hover{
+    background:var(--ember-glow);
+    box-shadow:0 0 24px rgba(237,122,46,.35);
+  }
+  form.waitlist button:disabled{
+    opacity:.55;cursor:wait;
+    box-shadow:none;
+  }
+  .waitlist-msg{
+    max-width:520px;padding:22px 24px;
+    border-left:2px solid var(--ember);
+    font-family:var(--serif);font-weight:300;font-size:18px;line-height:1.6;
+    color:var(--bone);white-space:pre-line;
+    background:rgba(237,122,46,.04);
+  }
+  .waitlist-msg .sig{
+    display:block;margin-top:14px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    color:var(--ember);text-transform:uppercase;
+  }
+  .waitlist-error{
+    margin-top:14px;
+    font-family:var(--mono);font-size:12px;letter-spacing:.06em;
+    color:var(--bone-dim);
+  }
 </style>
 </head>
 <body>
@@ -278,6 +338,7 @@
       <a href="#method" class="label">How we work</a>
       <a href="#ip" class="label">What compounds</a>
       <a href="#family" class="label">Where it goes</a>
+      <a href="#waitlist" class="label">Keep in touch</a>
       <a href="#join" class="label">Join</a>
     </div>
     <a href="mailto:hello@millforge.ai?subject=A%20workflow%20for%20Millforge" class="nav-cta">Bring us a workflow</a>
@@ -305,7 +366,7 @@
   <div class="stamp">
     <div>the model we are starting with</div>
     <div>one workflow &nbsp;·&nbsp; 60 days &nbsp;·&nbsp; a number we agree on</div>
-    <div class="ember">a pivotalgp company</div>
+    <div class="ember">a mezzamie company</div>
   </div>
 </header>
 
@@ -407,10 +468,23 @@
   </div>
 </section>
 
+<!-- waitlist -->
+<section id="waitlist" class="waitlist-section">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="num">06</span><span class="label">Or just keep an eye on us</span></div>
+    <p class="waitlist-lead reveal">Not ready to write us an email yet.</p>
+    <p class="waitlist-sub reveal">Give us your email and we will only reach out when there is something worth reading. No newsletter. No noise. When the first Blueprint is real, you will hear about it.</p>
+    <form class="waitlist reveal" data-source="millforge.ai">
+      <input type="email" name="email" placeholder="your@email.com" required autocomplete="email">
+      <button type="submit">Keep me posted</button>
+    </form>
+  </div>
+</section>
+
 <!-- join -->
 <section id="join">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="num">06</span><span class="label">Two doors</span></div>
+    <div class="sec-head reveal"><span class="num">07</span><span class="label">Two doors</span></div>
     <div class="doors">
       <div class="door reveal">
         <div class="d-lab label">If you want to build it</div>
@@ -434,7 +508,6 @@
     <div class="foot-meta">
       <div>We build AI-native operating models</div>
       <div><a href="mailto:hello@millforge.ai">hello@millforge.ai</a></div>
-      <div>A PivotalGP company</div>
     </div>
   </div>
 </footer>
@@ -447,6 +520,59 @@
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
   },{threshold:.15});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+  // ---------- Waitlist ----------
+  (function(){
+    var ENDPOINT = "https://script.google.com/macros/s/AKfycbxcZvOC4-LvgYZYHk8OWRCi6H53Qe9Qd2f97-ubEE8zYjFtKUkJKV5DuOPkkHWcfFOo/exec";
+
+    var SUCCESS = "You're on the list.\n\nI'll only email you when there's something worth reading.";
+    var ERROR   = "Something didn't go through. Email hello@millforge.ai and we'll add you directly.";
+
+    document.querySelectorAll("form.waitlist").forEach(function(form){
+      form.addEventListener("submit", function(e){
+        e.preventDefault();
+        var source = form.dataset.source || location.hostname;
+        var email  = form.querySelector('input[type="email"]').value.trim();
+        if(!email) return;
+
+        var btn = form.querySelector("button");
+        var originalText = btn.textContent;
+        btn.textContent = "Sending...";
+        btn.disabled = true;
+
+        var url = ENDPOINT
+          + "?email="  + encodeURIComponent(email)
+          + "&source=" + encodeURIComponent(source);
+
+        fetch(url, { method: "GET" })
+          .then(function(r){ return r.json(); })
+          .then(function(data){
+            if(data && data.status === "ok"){
+              var msg = document.createElement("div");
+              msg.className = "waitlist-msg";
+              msg.innerHTML = "You're on the list.<br><br>I'll only email you when there's something worth reading.<span class='sig'>— Kannan</span>";
+              form.replaceWith(msg);
+            } else {
+              showError(form, btn, originalText, (data && data.message) || ERROR);
+            }
+          })
+          .catch(function(){
+            showError(form, btn, originalText, ERROR);
+          });
+      });
+    });
+
+    function showError(form, btn, originalText, message){
+      btn.textContent = originalText;
+      btn.disabled = false;
+      var existing = form.parentNode.querySelector(".waitlist-error");
+      if(existing) existing.remove();
+      var err = document.createElement("div");
+      err.className = "waitlist-error";
+      err.textContent = message;
+      form.parentNode.insertBefore(err, form.nextSibling);
+    }
+  })();
 </script>
 </body>
 </html>
